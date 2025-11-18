@@ -1,0 +1,36 @@
+{
+  "name": "browser-ocr",
+  "version": "1.0.0",
+  "description": "浏览器端OCR文字识别应用",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server . -p 8872 -c-1",
+    "start": "npx http-server . -p 8872 -c-1",
+    "dev:vite": "vite",
+    "build": "vite build"
+  },
+  "keywords": [
+    "ocr",
+    "paddlejs",
+    "browser"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/browser-ocr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/browser-ocr/issues"
+  },
+  "homepage": "https://github.com/your-username/browser-ocr#readme",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@paddlejs-models/ocr": "^1.2.4"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "process": "^0.11.10",
+    "vite": "^5.4.21",
+    "vite-plugin-node-polyfills": "^0.24.0"
+  }
+}

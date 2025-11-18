@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浏览器OCR文字识别</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Node.js polyfills for browser environment -->
+    <script src="polyfills.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 浏览器OCR文字识别</h1>
+            <p class="subtitle">基于 Paddle.js 的浏览器端文字识别工具</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：图片上传和显示区域 -->
+            <div class="left-panel">
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📷</div>
+                        <p class="upload-text">点击或拖拽图片到此处</p>
+                        <p class="upload-hint">支持 JPG、PNG 格式</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <canvas id="previewCanvas"></canvas>
+                    <div class="image-info">
+                        <span id="imageName"></span>
+                        <button class="btn-remove" id="removeImage">移除图片</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：识别结果区域 -->
+            <div class="right-panel">
+                <div class="control-section">
+                    <button class="btn-primary" id="recognizeBtn" disabled>
+                        <span class="btn-icon">✨</span>
+                        开始识别
+                    </button>
+                    <button class="btn-secondary" id="clearBtn" disabled>
+                        <span class="btn-icon">🗑️</span>
+                        清空结果
+                    </button>
+                </div>
+
+                <div class="status-section">
+                    <div id="statusMessage" class="status-message"></div>
+                    <div id="loadingIndicator" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>正在识别中...</span>
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h3>识别结果</h3>
+                    <div class="results-content" id="resultsContent">
+                        <div class="empty-state">
+                            <p>👆 上传图片后点击"开始识别"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-output-section">
+                    <h3>识别文本</h3>
+                    <div class="text-output" id="textOutput">
+                        <p class="empty-text">识别结果将显示在这里...</p>
+                    </div>
+                    <button class="btn-copy" id="copyBtn" style="display: none;">
+                        <span class="btn-icon">📋</span>
+                        复制文本
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://github.com/PaddlePaddle/Paddle.js" target="_blank">Paddle.js</a></p>
+        </footer>
+    </div>
+
+    <!-- 使用npm包版本，需要运行 npm run dev:vite -->
+    <script type="module" src="main-npm.js"></script>
+</body>
+</html>
+
